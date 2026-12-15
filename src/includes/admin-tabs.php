@@ -1,10 +1,5 @@
 <?php
-/**
- * includes/admin-tabs.php  (Frontend)
- *
- * Tab menu yang dipakai semua halaman admin (PRD: "semua halaman admin berbagi header dengan tab menu").
- * Set sebelum include: $adminActive = 'dashboard' | 'event' | 'categories' | 'bookings';
- */
+// Tetapkan $adminActive ke dashboard, event, categories, atau bookings untuk menandai tab aktif.
 $adminActive = $adminActive ?? '';
 $tabs = [
     'dashboard'  => ['index.php',      'Dashboard'],

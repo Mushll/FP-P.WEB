@@ -1,6 +1,4 @@
-/* NyalaTIX: form pemesanan (Frontend: Mushallina)
-   Menghitung total otomatis dan menjaga jumlah tiket di antara 0 dan sisa stok (FR-11, FR-12).
-   Server tetap menghitung ulang total dari harga di database (PRD 6.5). */
+/* Jumlah tiket dibatasi oleh sisa stok. Server menghitung ulang total dari harga di database. */
 (() => {
   'use strict';
 

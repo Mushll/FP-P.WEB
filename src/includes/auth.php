@@ -1,12 +1,7 @@
 <?php
-/**
- * includes/auth.php
- *
- * Session dan pemeriksa akses (desc.md 2.5).
- * Isi session: $_SESSION['user_id'], $_SESSION['name'], $_SESSION['role'] ('admin' | 'pengunjung').
- * Dipanggil di awal halaman terbatas:
- *   requireRole('pengunjung');            // halaman di src/
- *   requireRole('admin', '../');          // halaman di src/admin/
+/*
+ * Panggil requireRole() sebelum mengirim HTML. Argumen kedua adalah jalur balik
+ * ke src/, yaitu '../' dari halaman di src/admin/.
  */
 
 if (session_status() === PHP_SESSION_NONE) {

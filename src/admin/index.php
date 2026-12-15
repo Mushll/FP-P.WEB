@@ -1,8 +1,5 @@
 <?php
-/* =====================================================================
-   Admin: dashboard (FR-05, FR-06).
-   Tiket tersedia = jumlah stok semua kategori; tiket terjual = kuota dikurangi stok.
-   ===================================================================== */
+
 require_once __DIR__ . '/../config/database.php';
 require_once __DIR__ . '/../includes/functions.php';
 require_once __DIR__ . '/../includes/auth.php';
@@ -19,7 +16,6 @@ $sold      = array_sum(array_column($categories, 'sold'));
 $pending   = count(array_filter($bookings, fn ($b) => $b['status'] === 'Pending'));
 $recent    = array_slice($bookings, 0, 5);
 
-// ----- FRONTEND (Mushallina) -----
 $pageTitle   = 'Dashboard admin';
 $navActive   = 'admin';
 $adminActive = 'dashboard';

@@ -1,15 +1,10 @@
 <?php
-/**
- * includes/header.php  (Frontend: Mushallina)
- *
- * Cara pakai di setiap halaman, sebelum meng-include file ini:
- *   $pageTitle = 'Masuk';        // judul tab, opsional
- *   $bodyClass = 'auth-page';    // class tambahan di <body>, opsional
- *   $base      = '';             // '' untuk src/, '../' untuk src/admin/
+/*
+ * Tetapkan $pageTitle dan $bodyClass jika diperlukan.
+ * Gunakan $base = '../' dari halaman admin agar tautan aset mengarah ke src/.
  */
 
-// Escape output. Dibungkus function_exists supaya tidak bentrok
-// kalau includes/functions.php (Backend) sudah punya fungsi e().
+// Gunakan e() yang sudah dimuat bila tersedia.
 if (!function_exists('e')) {
     function e($value): string
     {

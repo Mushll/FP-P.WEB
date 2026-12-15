@@ -1,10 +1,5 @@
 <?php
-/**
- * includes/navbar.php  (Frontend: Mushallina)
- *
- * Membaca $_SESSION['name'] dan $_SESSION['role'] (kesepakatan teknis desc.md 3.3).
- * Halaman bisa menandai menu aktif lewat: $navActive = 'home' | 'event' | 'bookings' | 'admin';
- */
+// Tetapkan $navActive ke home, event, bookings, atau admin untuk menandai menu aktif.
 $base      = $base ?? '';
 $navActive = $navActive ?? '';
 $userName  = $_SESSION['name'] ?? null;

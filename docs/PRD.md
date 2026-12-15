@@ -4,7 +4,7 @@
 
 | Informasi | Detail |
 |---|---|
-| Status dokumen | Rencana: spesifikasi sebelum implementasi |
+| Status dokumen | As-built: spesifikasi yang sudah diimplementasikan di `src/` |
 | Produk | Website informasi dan pemesanan tiket festival kembang api |
 | Platform | Website responsif, dapat diakses melalui browser desktop maupun perangkat seluler |
 | Sumber spesifikasi | README repositori, ketentuan Ujian Praktik Pemrograman Web (Project #6 Event Ticketing), dan [ERD](ERD.md) |
@@ -57,7 +57,7 @@ Penjualan tiket festival membutuhkan informasi acara yang jelas dan pencatatan p
 
 ### Struktur Website
 
-Semua halaman publik berbagi navbar (tautan Acara, Pesananku, Masuk/Keluar) dan footer. Semua halaman admin berbagi header dengan tab menu admin. Nama file dapat menyesuaikan saat implementasi.
+Semua halaman kecuali Masuk dan Daftar berbagi navbar dan footer. Navbar berisi Beranda, Acara, Pesananku (khusus pengunjung) atau Dashboard admin (khusus admin), serta tombol Masuk/Daftar atau Keluar. Semua halaman admin juga berbagi tab menu admin: Dashboard, Informasi acara, Kategori tiket, dan Pemesanan. Rancangan tampilan setiap halaman ada di [Desain UI](ui.md).
 
 - **Beranda** (`index.php`)
 	- Hero festival, tanggal, dan hitung mundur menuju acara.
@@ -68,13 +68,16 @@ Semua halaman publik berbagi navbar (tautan Acara, Pesananku, Masuk/Keluar) dan 
 	- Daftar kategori tiket dengan harga dan sisa stok.
 	- Tombol menuju pemesanan.
 - **Daftar dan Masuk** (`register.php`, `login.php`)
-	- Form registrasi pengunjung dan form login.
+	- Form registrasi pengunjung dan form login, tanpa navbar dan footer.
+	- Pengguna yang sudah masuk langsung diarahkan ke Beranda (pengunjung) atau Dashboard (admin).
+- **Keluar** (`logout.php`)
+	- Menghapus session lalu kembali ke Beranda.
 - **Pemesanan Tiket** (`booking.php`)
 	- Pilihan kategori dan jumlah tiket, total harga otomatis, ringkasan pesanan.
 - **Riwayat Pemesanan** (`my-bookings.php`)
 	- Daftar pesanan, pencarian, filter status, detail pesanan, dan total pembayaran.
 - **Admin: Dashboard** (`admin/index.php`)
-	- Tiket tersedia, tiket terjual, total pemesanan, dan pemesanan terbaru.
+	- Tiket tersedia, tiket terjual, total pemesanan, jumlah pesanan yang menunggu konfirmasi, lima pemesanan terbaru, dan stok per kategori.
 - **Admin: Informasi Acara** (`admin/event.php`)
 	- Form edit informasi acara dan upload poster.
 - **Admin: Kategori Tiket** (`admin/categories.php`)
@@ -138,8 +141,8 @@ flowchart TD
 
 ### 6.2 Dashboard Admin
 
-- **FR-05:** Dashboard menampilkan jumlah tiket tersedia, jumlah tiket terjual, dan total pemesanan.
-- **FR-06:** Dashboard menampilkan daftar pemesanan terbaru beserta kode, pemesan, rincian tiket, total, dan status.
+- **FR-05:** Dashboard menampilkan jumlah tiket tersedia, jumlah tiket terjual, total pemesanan, dan jumlah pesanan yang menunggu konfirmasi.
+- **FR-06:** Dashboard menampilkan lima pemesanan terbaru beserta kode, pemesan, rincian tiket, total, dan status, serta sisa stok setiap kategori.
 - **Kriteria penerimaan:** Tiket tersedia sama dengan jumlah stok seluruh kategori; tiket terjual sama dengan kuota dikurangi stok. Angka berubah setelah ada pemesanan baru atau perubahan status.
 
 ### 6.3 Informasi Acara
@@ -158,7 +161,7 @@ flowchart TD
 
 - **FR-11:** Pengunjung dapat memilih satu atau beberapa kategori tiket dan menentukan jumlahnya.
 - **FR-12:** Total harga dihitung otomatis saat jumlah tiket berubah, lalu ditampilkan dalam ringkasan sebelum pesanan dikirim.
-- **FR-13:** Pesanan disimpan ke basis data dengan kode pesanan unik dan status Pending.
+- **FR-13:** Pesanan disimpan ke basis data dengan kode pesanan unik berformat `NTX-YYYYMMDD-0001` (nomor urut dari ID pesanan) dan status Pending.
 - **Kriteria penerimaan:** Jumlah tiket tidak dapat kurang dari 0 atau melebihi stok. Pesanan tanpa tiket tidak dapat dikirim. Server menghitung ulang total dari harga di basis data, bukan dari nilai yang dikirim browser.
 
 ### 6.6 Stok Tiket
@@ -180,7 +183,7 @@ flowchart TD
 
 - **NFR-01 Responsif:** Tata letak menggunakan grid Bootstrap 5 dan menyesuaikan layar desktop, tablet, dan seluler.
 - **NFR-02 Validasi:** Semua form divalidasi dengan JavaScript sebelum dikirim dan divalidasi ulang di PHP.
-- **NFR-03 Keamanan data:** Semua query yang menggunakan input pengguna memakai prepared statement (MySQLi/PDO). Semua data yang ditampilkan di-escape dengan `htmlspecialchars()`.
+- **NFR-03 Keamanan data:** Semua query yang menggunakan input pengguna memakai prepared statement PDO. Semua data yang ditampilkan di-escape dengan `htmlspecialchars()`. Pesan error basis data tidak ditampilkan ke pengguna.
 - **NFR-04 Autentikasi:** Session digunakan untuk login; setiap halaman admin memeriksa role pengguna.
 - **NFR-05 Konsistensi data:** Pemesanan dan perubahan status yang memengaruhi stok dijalankan dalam transaksi basis data.
 - **NFR-06 Upload aman:** Poster divalidasi tipe dan ukurannya, disimpan dengan nama acak, dan folder upload tidak menjalankan skrip.

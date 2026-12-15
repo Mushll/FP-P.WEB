@@ -4,7 +4,7 @@
 
 | Informasi | Detail |
 |---|---|
-| Status dokumen | Rencana: desain basis data sebelum implementasi |
+| Status dokumen | As-built: sesuai `database/nyalatix.sql` |
 | Produk | Website informasi dan pemesanan tiket festival kembang api |
 | Basis data | `nyalatix` · MySQL (InnoDB, utf8mb4) · 5 tabel |
 | Sumber spesifikasi | README repositori, [PRD](PRD.md), dan [Deskripsi & Arsitektur](desc.md) |
@@ -112,7 +112,7 @@ erDiagram
 | `start_time` | TIME | NOT NULL | Jam mulai |
 | `end_time` | TIME | NOT NULL | Jam selesai |
 | `location` | VARCHAR(255) | NOT NULL | Venue & alamat |
-| `poster` | VARCHAR(255) | NULL | Nama file di folder `uploads/` |
+| `poster` | VARCHAR(255) | NULL | Nama file acak di folder `src/uploads/posters/` |
 | `updated_at` | TIMESTAMP | DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP | |
 
 ### 4.3 `ticket_categories`
@@ -132,8 +132,8 @@ erDiagram
 | Kolom | Tipe | Constraint | Keterangan |
 |---|---|---|---|
 | `id` | INT UNSIGNED | PK, AUTO_INCREMENT | |
-| `booking_code` | VARCHAR(20) | NOT NULL, UNIQUE | Contoh: `NTX-20261215-0001` |
-| `user_id` | INT UNSIGNED | FK → `users.id` | Pengunjung yang memesan |
+| `booking_code` | VARCHAR(20) | NOT NULL, UNIQUE | Format `NTX-YYYYMMDD-0001`, nomor urut dari `id` |
+| `user_id` | INT UNSIGNED | FK → `users.id` | Pengunjung yang memesan. Akun yang punya pesanan tidak bisa dihapus |
 | `total_price` | INT UNSIGNED | NOT NULL | Jumlah semua `subtotal` |
 | `status` | ENUM('Pending','Confirmed','Cancelled') | NOT NULL, DEFAULT 'Pending' | Diubah oleh admin |
 | `created_at` | TIMESTAMP | DEFAULT CURRENT_TIMESTAMP | Waktu pesan |
@@ -146,14 +146,18 @@ erDiagram
 | `id` | INT UNSIGNED | PK, AUTO_INCREMENT | |
 | `booking_id` | INT UNSIGNED | FK → `bookings.id`, ON DELETE CASCADE | |
 | `category_id` | INT UNSIGNED | FK → `ticket_categories.id` | Kategori tidak bisa dihapus kalau sudah dipesan |
-| `quantity` | INT UNSIGNED | NOT NULL, > 0 | Jumlah tiket |
+| `quantity` | INT UNSIGNED | NOT NULL | Jumlah tiket, minimal 1 (dijaga di `createBooking()`) |
 | `price` | INT UNSIGNED | NOT NULL | Harga per tiket saat dipesan, agar riwayat tidak berubah kalau admin mengubah harga |
 | `subtotal` | INT UNSIGNED | NOT NULL | `quantity × price` |
 
 ## 5. Aturan Stok
 
-- **Pesan tiket:** dalam satu transaksi, cek `quantity <= stock` untuk setiap kategori, kurangi `stock`, lalu simpan `bookings` + `booking_items`. Kalau satu kategori kurang, seluruh pesanan dibatalkan (rollback).
-- **Status jadi Cancelled:** `stock` dikembalikan sebanyak `quantity`.
-- **Cancelled diaktifkan lagi:** cek dan kurangi `stock` lagi.
-- **Tiket terjual** (dashboard) = `quota − stock`.
-- **Admin edit kuota:** `stock` ikut berubah sebesar selisihnya, dan kuota baru tidak boleh di bawah jumlah tiket yang sudah terjual.
+| Aturan | Cara kerja | Kode |
+|---|---|---|
+| Pesan tiket | Dalam satu transaksi, setiap kategori dikunci dengan `SELECT ... FOR UPDATE`, dicek `quantity <= stock`, lalu `stock` dikurangi dan `bookings` + `booking_items` disimpan. Kalau satu kategori kurang, seluruh pesanan dibatalkan (rollback) | `createBooking()`, `reduceStock()` di `src/includes/queries.php` |
+| Status jadi Cancelled | `stock` dikembalikan sebanyak `quantity` | `updateBookingStatus()` |
+| Cancelled diaktifkan lagi | `stock` dicek dan dikurangi lagi. Kalau tidak cukup, perubahan status ditolak | `updateBookingStatus()` |
+| Tiket terjual (dashboard) | `quota − stock` | `getEvents()`, `src/admin/index.php` |
+| Admin edit kuota | `stock` ikut berubah sebesar selisihnya. Kuota baru tidak boleh di bawah jumlah tiket yang sudah terjual | `src/admin/categories.php` |
+
+Semua aturan di atas diuji oleh `tests/backend-test.php`.

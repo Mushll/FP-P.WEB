@@ -62,16 +62,16 @@ CREATE TABLE IF NOT EXISTS booking_items (
         REFERENCES ticket_categories(id)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
--- Data awal pengguna (password untuk keduanya: 123456)
+-- Akun uji (password untuk keduanya: 123456).
 INSERT IGNORE INTO users (id, name, email, password, role) VALUES
 (1, 'Admin NyalaTIX', 'admin@nyalatix.test', '$2y$10$3omNmB8dhcynGQJHRJhOyOsaEltbcYXl8r5gf6VIfHAu9rT1Q2Ini', 'admin'),
 (2, 'Pengunjung NyalaTIX', 'pengunjung@nyalatix.test', '$2y$10$3omNmB8dhcynGQJHRJhOyOsaEltbcYXl8r5gf6VIfHAu9rT1Q2Ini', 'pengunjung');
 
--- Data awal festival
+-- Festival
 INSERT IGNORE INTO events (id, name, description, event_date, start_time, end_time, location, poster) VALUES
 (1, 'NyalaTIX Fireworks Festival 2027', 'Perayaan malam pergantian tahun dengan pertunjukan kembang api spektakuler, live music, dan area kuliner.', '2026-12-31', '19:00:00', '23:59:00', 'Pantai Ria Kenjeran, Surabaya', NULL);
 
--- Data awal kategori tiket
+-- Kategori tiket
 INSERT IGNORE INTO ticket_categories (id, event_id, name, price, quota, stock) VALUES
 (1, 1, 'Regular', 150000, 500, 500),
 (2, 1, 'Premium', 300000, 180, 180),

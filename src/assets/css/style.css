@@ -1,9 +1,4 @@
-/* NyalaTIX: stylesheet utama (Frontend: Mushallina)
-   Tema: langit malam festival kembang api. Bootstrap 5.3 dark + token di bawah.
-   Daftar isi: 1 token, 2 dasar, 3 tombol & form, 4 navbar & footer, 5 auth, 6 beranda,
-   7 tiket, 8 detail acara, 9 pemesanan, 10 riwayat, 11 admin, 12 responsif & motion. */
-
-/* ---------- 1. Token ---------- */
+/* Token */
 :root {
   --nt-bg: #0a0a18;
   --nt-bg-2: #0f0e24;
@@ -35,7 +30,7 @@
   --bs-secondary-color: var(--nt-muted);
 }
 
-/* ---------- 2. Dasar ---------- */
+/* Dasar */
 html { scroll-behavior: smooth; }
 
 body {
@@ -122,7 +117,7 @@ a { text-underline-offset: 3px; }
 .empty-title { color: var(--nt-text); font-weight: 700; font-size: 1.05rem; margin-bottom: .35rem; }
 .empty .btn { margin-top: 1rem; }
 
-/* ---------- 3. Tombol & form ---------- */
+/* Tombol dan formulir */
 .btn { border-radius: 10px; font-weight: 600; }
 
 .btn-primary {
@@ -185,7 +180,7 @@ a { text-underline-offset: 3px; }
 textarea.form-control { min-height: 8rem; }
 .input-group > .btn-ghost { border-color: var(--nt-line); }
 
-/* ---------- 4. Navbar & footer ---------- */
+/* Navigasi dan footer */
 .nt-navbar {
   background: rgba(10, 10, 24, .86);
   backdrop-filter: blur(10px);
@@ -222,7 +217,7 @@ textarea.form-control { min-height: 8rem; }
 }
 .nt-brand-text { font-family: var(--nt-font-display); color: var(--nt-text); }
 
-/* ---------- 5. Login & daftar ---------- */
+/* Login dan pendaftaran */
 .auth-page { background-image: none; }
 .auth-shell { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); min-height: 100vh; }
 
@@ -267,7 +262,7 @@ textarea.form-control { min-height: 8rem; }
 .auth-card .sub { color: var(--nt-muted); margin-bottom: 1.75rem; }
 .auth-switch { margin: 1.5rem 0 0; color: var(--nt-muted); text-align: center; }
 
-/* ---------- 6. Beranda ---------- */
+/* Beranda */
 .hero {
   position: relative;
   overflow: hidden;
@@ -337,7 +332,7 @@ textarea.form-control { min-height: 8rem; }
 .steps strong { display: block; margin-bottom: .2rem; }
 .steps span { color: var(--nt-muted); font-size: .92rem; }
 
-/* ---------- 7. Tiket sobek ---------- */
+/* Tiket sobek */
 .ticket-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(19rem, 1fr)); gap: 1.25rem; }
 
 .ticket {
@@ -394,7 +389,7 @@ textarea.form-control { min-height: 8rem; }
 .stock-bar span { display: block; height: 100%; border-radius: 99px; background: linear-gradient(90deg, var(--nt-violet), var(--nt-blue)); }
 .stock-bar.is-low span { background: var(--nt-gold); }
 
-/* ---------- 8. Detail acara ---------- */
+/* Detail acara */
 .event-layout { display: grid; grid-template-columns: minmax(0, 20rem) minmax(0, 1fr); gap: 2.5rem; align-items: start; }
 
 .poster-frame {
@@ -419,7 +414,7 @@ textarea.form-control { min-height: 8rem; }
 .event-cta .btn { padding: .7rem 1.4rem; }
 .event-cta p { margin: 0; color: var(--nt-muted); font-size: .9rem; }
 
-/* ---------- 9. Pemesanan ---------- */
+/* Pemesanan */
 .booking-layout { display: grid; grid-template-columns: minmax(0, 1fr) 22rem; gap: 2rem; align-items: start; }
 
 .booking-rows { display: grid; gap: 1rem; }
@@ -485,7 +480,7 @@ textarea.form-control { min-height: 8rem; }
 .summary-total strong { font-family: var(--nt-font-display); font-size: 1.5rem; color: var(--nt-gold); font-variant-numeric: tabular-nums; }
 .summary .note { font-size: .85rem; color: var(--nt-muted); margin: 1rem 0 0; }
 
-/* ---------- 10. Riwayat & status ---------- */
+/* Riwayat dan status */
 .status-badge {
   display: inline-block;
   padding: .2rem .65rem;
@@ -534,7 +529,7 @@ textarea.form-control { min-height: 8rem; }
 .chips { display: flex; flex-wrap: wrap; gap: .35rem; margin: 0; padding: 0; list-style: none; }
 .chips li { padding: .15rem .55rem; border-radius: 6px; background: var(--nt-surface-2); font-size: .85rem; }
 
-/* ---------- 11. Admin ---------- */
+/* Admin */
 .admin-tabs { display: flex; flex-wrap: wrap; gap: .25rem; margin-bottom: 1.75rem; border-bottom: 1px solid var(--nt-line); }
 .admin-tab {
   padding: .7rem 1.1rem;
@@ -565,7 +560,7 @@ textarea.form-control { min-height: 8rem; }
 .row-actions { display: flex; gap: .4rem; justify-content: flex-end; }
 .row-actions .btn { padding: .25rem .7rem; font-size: .85rem; }
 
-/* ---------- 12. Responsif & motion ---------- */
+/* Tata letak responsif dan animasi */
 @media (max-width: 991.98px) {
   .auth-shell { grid-template-columns: 1fr; min-height: 0; }
   .auth-hero { border-right: 0; border-bottom: 1px solid var(--nt-line); padding-block: 1.75rem; }

@@ -1,16 +1,5 @@
 <?php
-/* =====================================================================
-   BACKEND (Khalisya): isi logika login di blok ini, di atas tanda "END".
-   Alurnya: require config/database.php + includes/auth.php, lalu kalau
-   $_SERVER['REQUEST_METHOD'] === 'POST' validasi email & kata sandi,
-   password_verify(), session_regenerate_id(), isi $_SESSION['user_id',
-   'name', 'role'], lalu redirect (admin -> admin/index.php, pengunjung -> index.php).
 
-   Variabel yang dibaca tampilan di bawah:
-     $errors['general'] / $errors['email'] / $errors['password']  (teks pesan)
-     $old['email']                                                 (isi email sebelumnya)
-   Pesan login gagal tidak boleh membedakan email salah dan kata sandi salah (PRD 6.1).
-   ===================================================================== */
 require_once __DIR__ . '/config/database.php';
 require_once __DIR__ . '/includes/functions.php';
 require_once __DIR__ . '/includes/auth.php';
@@ -51,9 +40,6 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 }
 $errors = $errors ?? [];
 $old    = $old ?? [];
-/* ============================== END BACKEND ============================== */
-
-// ----- FRONTEND (Mushallina) -----
 $pageTitle = 'Masuk';
 $bodyClass = 'auth-page';
 $base      = '';

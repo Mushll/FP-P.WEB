@@ -1,5 +1,4 @@
-/* NyalaTIX: JavaScript bersama (Frontend: Mushallina)
-   Validasi sisi klien (NFR-02). Validasi ulang tetap dilakukan di PHP. */
+/* PHP memvalidasi ulang data yang dikirim dari formulir. */
 (() => {
   'use strict';
 
@@ -49,7 +48,7 @@
   });
 })();
 
-/* ---- Tambahan halaman (hitung mundur, konfirmasi, pratinjau poster, filter) ---- */
+/* Interaksi halaman */
 (() => {
   'use strict';
 
@@ -86,14 +85,14 @@
     timer = setInterval(tick, 1000);
   });
 
-  // Konfirmasi sebelum aksi berbahaya: <form data-confirm="Hapus kategori ini?">
+  // Form dengan data-confirm meminta konfirmasi sebelum dikirim.
   document.querySelectorAll('form[data-confirm]').forEach((form) => {
     form.addEventListener('submit', (event) => {
       if (!window.confirm(form.dataset.confirm)) event.preventDefault();
     });
   });
 
-  // Pratinjau poster sebelum diunggah: <input type="file" data-preview="#idImg">
+  // data-preview menentukan elemen gambar untuk pratinjau poster.
   document.querySelectorAll('input[type="file"][data-preview]').forEach((input) => {
     const img = document.querySelector(input.dataset.preview);
     const maxBytes = Number(input.dataset.maxBytes || 0);
@@ -118,7 +117,7 @@
     });
   });
 
-  // Filter otomatis: <select data-autosubmit> mengirim form saat nilainya berubah
+  // Filter dengan data-autosubmit mengirim formulir saat pilihannya berubah.
   document.querySelectorAll('select[data-autosubmit]').forEach((select) => {
     select.addEventListener('change', () => select.form && select.form.submit());
   });

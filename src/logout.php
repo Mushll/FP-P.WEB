@@ -1,5 +1,5 @@
 <?php
-/* Keluar: hapus session lalu arahkan ke Beranda (FR-04). */
+// Akhiri sesi pengguna dan arahkan ke beranda.
 require_once __DIR__ . '/config/database.php';
 require_once __DIR__ . '/includes/auth.php';
 
@@ -10,7 +10,7 @@ if (ini_get('session.use_cookies')) {
 }
 session_destroy();
 
-// Session baru hanya untuk membawa pesan "sudah keluar".
+// Buat sesi baru untuk menyimpan pesan setelah keluar.
 session_start();
 session_regenerate_id(true);
 flash('info', 'Kamu sudah keluar.');

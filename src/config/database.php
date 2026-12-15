@@ -1,4 +1,7 @@
 <?php
+// Gunakan WIB untuk tanggal pada kode pesanan.
+date_default_timezone_set('Asia/Jakarta');
+
 if (session_status() === PHP_SESSION_NONE) {
     session_start();
 }
@@ -16,5 +19,7 @@ try {
         PDO::ATTR_EMULATE_PREPARES   => false,
     ]);
 } catch (PDOException $e) {
-    die("Koneksi database gagal: " . $e->getMessage());
+    // Simpan detail kesalahan koneksi di log server.
+    error_log("Koneksi database gagal: " . $e->getMessage());
+    die("Koneksi database gagal. Pastikan MySQL sudah berjalan.");
 }

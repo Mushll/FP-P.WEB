@@ -1,7 +1,5 @@
 <?php
-/* =====================================================================
-   Detail acara (PRD 5: poster, deskripsi, tanggal, waktu, lokasi, kategori + sisa stok, tombol pesan).
-   ===================================================================== */
+
 require_once __DIR__ . '/config/database.php';
 require_once __DIR__ . '/includes/functions.php';
 require_once __DIR__ . '/includes/auth.php';
@@ -13,7 +11,6 @@ $categories = $event['categories'] ?? [];
 $isAdmin    = currentRole() === 'admin';
 $hasStock   = (bool) array_filter($categories, fn ($c) => $c['stock'] > 0);
 
-// ----- FRONTEND (Mushallina) -----
 $pageTitle = $event ? $event['name'] : 'Acara';
 $navActive = 'event';
 $base      = '';

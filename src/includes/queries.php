@@ -163,7 +163,8 @@ function createBooking(PDO $pdo, int $userId, array $items): array
             ];
         }
 
-        $bookingCode = 'NTX-' . date('Ymd') . '-' . str_pad((string)random_int(1, 9999), 4, '0', STR_PAD_LEFT);
+        // Pakai kode sementara sampai ID pesanan tersedia.
+        $bookingCode = 'TMP-' . bin2hex(random_bytes(8));
 
         $insBooking = $pdo->prepare("
             INSERT INTO bookings (booking_code, user_id, total_price, status)
@@ -176,6 +177,14 @@ function createBooking(PDO $pdo, int $userId, array $items): array
         ]);
 
         $bookingId = (int)$pdo->lastInsertId();
+
+        // Bentuk kode final dari tanggal dan ID pesanan.
+        $bookingCode = 'NTX-' . date('Ymd') . '-' . str_pad((string)$bookingId, 4, '0', STR_PAD_LEFT);
+        $updCode = $pdo->prepare("UPDATE bookings SET booking_code = :code WHERE id = :id");
+        $updCode->execute([
+            ':code' => $bookingCode,
+            ':id'   => $bookingId,
+        ]);
 
         $insItem = $pdo->prepare("
             INSERT INTO booking_items (booking_id, category_id, quantity, price, subtotal)

@@ -1,7 +1,5 @@
 <?php
-/* =====================================================================
-   Beranda (PRD 5: hero festival + hitung mundur, ringkasan kategori, langkah pemesanan).
-   ===================================================================== */
+
 require_once __DIR__ . '/config/database.php';
 require_once __DIR__ . '/includes/functions.php';
 require_once __DIR__ . '/includes/auth.php';
@@ -12,7 +10,6 @@ $event      = $events[0] ?? null;
 $categories = $event['categories'] ?? [];
 $isAdmin    = currentRole() === 'admin';
 
-// ----- FRONTEND (Mushallina) -----
 $pageTitle = 'Beranda';
 $navActive = 'home';
 $base      = '';

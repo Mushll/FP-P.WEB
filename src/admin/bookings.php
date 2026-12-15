@@ -1,8 +1,5 @@
 <?php
-/* =====================================================================
-   Admin: kelola pemesanan (FR-20): cari (kode, nama, email), filter status, ubah status.
-   Stok dikembalikan/dikurangi oleh updateBookingStatus() di includes/queries.php.
-   ===================================================================== */
+
 require_once __DIR__ . '/../config/database.php';
 require_once __DIR__ . '/../includes/functions.php';
 require_once __DIR__ . '/../includes/auth.php';
@@ -27,6 +24,9 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         } else {
             flash('success', 'Status pesanan menjadi ' . $result['status'] . '.');
         }
+    } catch (PDOException $ex) {
+        // Tangkap PDOException lebih dulu agar detail SQL tidak tampil di halaman.
+        flash('danger', 'Status belum bisa diubah. Coba lagi sebentar lagi.');
     } catch (InvalidArgumentException | RuntimeException $ex) {
         flash('danger', $ex->getMessage());
     } catch (Throwable $ex) {
@@ -53,7 +53,6 @@ $bookings = array_values(array_filter($all, function (array $b) use ($q, $status
 }));
 $filtered = $q !== '' || $status !== '';
 
-// ----- FRONTEND (Mushallina) -----
 $pageTitle   = 'Pemesanan';
 $navActive   = 'admin';
 $adminActive = 'bookings';

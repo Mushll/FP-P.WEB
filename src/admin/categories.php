@@ -1,9 +1,5 @@
 <?php
-/* =====================================================================
-   Admin: CRUD kategori tiket (FR-09, FR-10).
-   Aturan: nama unik per acara, harga > 0, kuota >= 1, kuota tidak boleh di bawah tiket terjual
-   (stok ikut berubah sebesar selisih kuota), hapus ditolak jika kategori sudah pernah dipesan.
-   ===================================================================== */
+
 require_once __DIR__ . '/../config/database.php';
 require_once __DIR__ . '/../includes/functions.php';
 require_once __DIR__ . '/../includes/auth.php';
@@ -110,11 +106,10 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     }
 }
 
-// Muat ulang setelah kemungkinan perubahan
+// Muat ulang kategori setelah perubahan.
 $categories = (getEvents($pdo)[0] ?? $event)['categories'];
 $editing    = $form['id'] > 0;
 
-// ----- FRONTEND (Mushallina) -----
 $pageTitle   = 'Kategori tiket';
 $navActive   = 'admin';
 $adminActive = 'categories';

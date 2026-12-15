@@ -1,8 +1,5 @@
 <?php
-/* =====================================================================
-   Admin: informasi acara + upload poster (FR-07, FR-08).
-   Poster: hanya JPG/PNG, maks. 2 MB, disimpan dengan nama acak, poster lama dihapus setelah diganti.
-   ===================================================================== */
+
 require_once __DIR__ . '/../config/database.php';
 require_once __DIR__ . '/../includes/functions.php';
 require_once __DIR__ . '/../includes/auth.php';
@@ -51,7 +48,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         $errors['location'] = 'Isi lokasi acara (maksimal 255 karakter).';
     }
 
-    // Poster (opsional: kosong berarti poster lama dipertahankan)
+    // Pertahankan poster lama jika admin tidak mengunggah pengganti.
     $newPoster = null;
     $file = $_FILES['poster'] ?? null;
     if ($file && $file['error'] !== UPLOAD_ERR_NO_FILE) {
@@ -114,12 +111,11 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             if (!empty($generated) && is_file($posterDir . $generated)) {
                 @unlink($posterDir . $generated);
             }
-            $errors['general'] = 'Perubahan belum tersimpan. ' . ($ex instanceof RuntimeException ? $ex->getMessage() : 'Coba lagi sebentar lagi.');
+            $errors['general'] = 'Perubahan belum tersimpan. ' . ($ex instanceof RuntimeException && !($ex instanceof PDOException) ? $ex->getMessage() : 'Coba lagi sebentar lagi.');
         }
     }
 }
 
-// ----- FRONTEND (Mushallina) -----
 $pageTitle   = 'Informasi acara';
 $navActive   = 'admin';
 $adminActive = 'event';

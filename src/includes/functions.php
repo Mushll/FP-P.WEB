@@ -1,10 +1,5 @@
 <?php
-/**
- * includes/functions.php
- *
- * Fungsi bantu bersama: escape, redirect, flash, format rupiah/tanggal/jam, badge status.
- * Semua dibungkus function_exists supaya tidak bentrok dengan fungsi yang sama di file lain.
- */
+// Pemeriksaan function_exists() mencegah definisi ganda saat berkas dimuat kembali.
 
 if (!function_exists('e')) {
     function e($value): string

@@ -1,10 +1,5 @@
 <?php
-/**
- * includes/fireworks.php  (Frontend: Mushallina)
- *
- * Tiga letupan kembang api SVG, animasi sekali saat halaman dibuka.
- * Dipakai di hero login.php dan register.php. Warna dan animasi ada di style.css.
- */
+// Tiga letupan SVG untuk halaman login dan daftar. Animasi diatur di style.css.
 $bursts = [
     ['x' => 130, 'y' => 140, 'color' => 'var(--nt-pink)',   'delay' => '0.2s', 'scale' => 1.0],
     ['x' => 320, 'y' => 90,  'color' => 'var(--nt-blue)',   'delay' => '0.7s', 'scale' => 0.8],

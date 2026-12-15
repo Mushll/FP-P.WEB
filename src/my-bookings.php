@@ -1,8 +1,6 @@
 <?php
-/* =====================================================================
-   Riwayat pemesanan pengunjung: pencarian (kode/kategori), filter status, detail pembayaran
-   (FR-17 sampai FR-19). Hanya menampilkan pesanan milik akun yang sedang masuk.
-   ===================================================================== */
+// Riwayat hanya menampilkan pesanan akun yang sedang masuk.
+
 require_once __DIR__ . '/config/database.php';
 require_once __DIR__ . '/includes/functions.php';
 require_once __DIR__ . '/includes/auth.php';
@@ -29,7 +27,6 @@ $bookings = array_values(array_filter($all, function (array $b) use ($q, $status
 }));
 $filtered = $q !== '' || $status !== '';
 
-// ----- FRONTEND (Mushallina) -----
 $pageTitle = 'Pesananku';
 $navActive = 'bookings';
 $base      = '';

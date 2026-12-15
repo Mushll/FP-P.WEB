@@ -1,8 +1,5 @@
 <?php
-/* =====================================================================
-   Form pemesanan tiket (FR-11 sampai FR-13, FR-16).
-   Logika simpan + stok memakai createBooking() di includes/queries.php (transaksi, SELECT ... FOR UPDATE).
-   ===================================================================== */
+
 require_once __DIR__ . '/config/database.php';
 require_once __DIR__ . '/includes/functions.php';
 require_once __DIR__ . '/includes/auth.php';
@@ -34,18 +31,20 @@ if ($event && $_SERVER['REQUEST_METHOD'] === 'POST') {
             $booking = createBooking($pdo, (int) $_SESSION['user_id'], $items);
             flash('success', 'Pesanan ' . $booking['booking_code'] . ' tersimpan dengan status Pending. Total ' . rupiah($booking['total_price']) . '. Admin akan mengonfirmasinya.');
             redirect('my-bookings.php');
+        } catch (PDOException $ex) {
+            // Tangkap PDOException lebih dulu agar detail SQL tidak tampil ke pengunjung.
+            $errors['general'] = 'Pesanan belum bisa disimpan. Coba kirim ulang sebentar lagi.';
         } catch (InvalidArgumentException | RuntimeException $ex) {
             $errors['general'] = $ex->getMessage();
         } catch (Throwable $ex) {
             $errors['general'] = 'Pesanan belum bisa disimpan. Coba kirim ulang sebentar lagi.';
         }
-        // Stok bisa berubah selagi pesanan diproses: muat ulang supaya angka di layar akurat.
+        // Muat ulang stok karena pesanan lain bisa mengubahnya.
         $event      = getEvents($pdo)[0] ?? $event;
         $categories = $event['categories'] ?? [];
     }
 }
 
-// ----- FRONTEND (Mushallina) -----
 $pageTitle    = 'Pesan tiket';
 $navActive    = 'event';
 $base         = '';

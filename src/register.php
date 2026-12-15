@@ -1,15 +1,5 @@
 <?php
-/* =====================================================================
-   BACKEND (Khalisya): isi logika registrasi di blok ini, di atas tanda "END".
-   Alurnya: POST -> validasi nama, email (format + unik), kata sandi (min. 8),
-   konfirmasi cocok -> password_hash() -> INSERT users dengan role 'pengunjung'
-   (prepared statement) -> $_SESSION['flash'] = ['type'=>'success','message'=>...]
-   -> redirect ke login.php.
 
-   Variabel yang dibaca tampilan di bawah:
-     $errors['general'] / ['name'] / ['email'] / ['password'] / ['password_confirm']
-     $old['name'], $old['email']   (isi sebelumnya; kata sandi tidak pernah diisi ulang)
-   ===================================================================== */
 require_once __DIR__ . '/config/database.php';
 require_once __DIR__ . '/includes/functions.php';
 require_once __DIR__ . '/includes/auth.php';
@@ -60,9 +50,6 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 }
 $errors = $errors ?? [];
 $old    = $old ?? [];
-/* ============================== END BACKEND ============================== */
-
-// ----- FRONTEND (Mushallina) -----
 $pageTitle  = 'Daftar';
 $bodyClass  = 'auth-page';
 $base       = '';

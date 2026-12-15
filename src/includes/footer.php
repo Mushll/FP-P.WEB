@@ -1,11 +1,5 @@
 <?php
-/**
- * includes/footer.php  (Frontend: Mushallina)
- *
- * Menutup <body> dan memuat JavaScript.
- * Halaman login/register tidak memakai footer: set $hideFooter = true; sebelum include.
- * Skrip tambahan per halaman: $extraScripts = ['assets/js/booking.js'];
- */
+// Gunakan $hideFooter untuk menyembunyikan footer dan $extraScripts untuk memuat skrip tambahan.
 $base         = $base ?? '';
 $hideFooter   = $hideFooter ?? false;
 $extraScripts = $extraScripts ?? [];

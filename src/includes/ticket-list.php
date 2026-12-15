@@ -1,10 +1,5 @@
 <?php
-/**
- * includes/ticket-list.php  (Frontend)
- *
- * Daftar kategori tiket berbentuk tiket sobek, dipakai di index.php dan event.php.
- * Butuh: $categories (dari getEventById / getEvents). Opsional: $showBar = true untuk bar sisa stok.
- */
+// Baca kategori dari $categories. Tetapkan $showBar = true untuk menampilkan bilah sisa stok.
 $categories = $categories ?? [];
 $showBar    = $showBar ?? false;
 ?>
