@@ -11,6 +11,44 @@
      $old['email']                                                 (isi email sebelumnya)
    Pesan login gagal tidak boleh membedakan email salah dan kata sandi salah (PRD 6.1).
    ===================================================================== */
+require_once __DIR__ . '/config/database.php';
+require_once __DIR__ . '/includes/functions.php';
+require_once __DIR__ . '/includes/auth.php';
+
+redirectIfLoggedIn();
+
+$errors = [];
+$old    = [];
+
+if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+    $email    = trim((string) ($_POST['email'] ?? ''));
+    $password = (string) ($_POST['password'] ?? '');
+    $old['email'] = $email;
+
+    if ($email === '' || !filter_var($email, FILTER_VALIDATE_EMAIL)) {
+        $errors['email'] = 'Masukkan email yang valid.';
+    }
+    if ($password === '') {
+        $errors['password'] = 'Isi kata sandi.';
+    }
+
+    if (!$errors) {
+        $stmt = $pdo->prepare('SELECT id, name, password, role FROM users WHERE email = :email LIMIT 1');
+        $stmt->execute([':email' => $email]);
+        $user = $stmt->fetch();
+
+        // Pesan sama untuk email salah dan kata sandi salah (PRD 6.1).
+        if (!$user || !password_verify($password, $user['password'])) {
+            $errors['general'] = 'Email atau kata sandi salah.';
+        } else {
+            session_regenerate_id(true);
+            $_SESSION['user_id'] = (int) $user['id'];
+            $_SESSION['name']    = $user['name'];
+            $_SESSION['role']    = $user['role'];
+            redirect(homeFor($user['role']));
+        }
+    }
+}
 $errors = $errors ?? [];
 $old    = $old ?? [];
 /* ============================== END BACKEND ============================== */

@@ -10,6 +10,54 @@
      $errors['general'] / ['name'] / ['email'] / ['password'] / ['password_confirm']
      $old['name'], $old['email']   (isi sebelumnya; kata sandi tidak pernah diisi ulang)
    ===================================================================== */
+require_once __DIR__ . '/config/database.php';
+require_once __DIR__ . '/includes/functions.php';
+require_once __DIR__ . '/includes/auth.php';
+
+redirectIfLoggedIn();
+
+$errors = [];
+$old    = [];
+
+if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+    $name    = trim((string) ($_POST['name'] ?? ''));
+    $email   = trim((string) ($_POST['email'] ?? ''));
+    $pass    = (string) ($_POST['password'] ?? '');
+    $confirm = (string) ($_POST['password_confirm'] ?? '');
+    $old = ['name' => $name, 'email' => $email];
+
+    if ($name === '' || mb_strlen($name) > 100) {
+        $errors['name'] = 'Isi nama lengkap (maksimal 100 karakter).';
+    }
+    if (!filter_var($email, FILTER_VALIDATE_EMAIL) || mb_strlen($email) > 150) {
+        $errors['email'] = 'Masukkan email yang valid.';
+    }
+    if (strlen($pass) < 8) {
+        $errors['password'] = 'Kata sandi minimal 8 karakter.';
+    }
+    if ($confirm !== $pass) {
+        $errors['password_confirm'] = 'Kata sandi harus sama persis.';
+    }
+
+    if (!$errors) {
+        $check = $pdo->prepare('SELECT id FROM users WHERE email = :email LIMIT 1');
+        $check->execute([':email' => $email]);
+        if ($check->fetch()) {
+            $errors['email'] = 'Email ini sudah terdaftar. Coba masuk.';
+        }
+    }
+
+    if (!$errors) {
+        try {
+            $ins = $pdo->prepare("INSERT INTO users (name, email, password, role) VALUES (:name, :email, :password, 'pengunjung')");
+            $ins->execute([':name' => $name, ':email' => $email, ':password' => password_hash($pass, PASSWORD_DEFAULT)]);
+            flash('success', 'Akun berhasil dibuat. Silakan masuk.');
+            redirect('login.php');
+        } catch (PDOException $ex) {
+            $errors['general'] = 'Akun belum bisa dibuat. Coba lagi sebentar lagi.';
+        }
+    }
+}
 $errors = $errors ?? [];
 $old    = $old ?? [];
 /* ============================== END BACKEND ============================== */

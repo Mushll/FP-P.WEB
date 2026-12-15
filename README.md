@@ -134,6 +134,13 @@ FP-P.WEB/
 4. Sesuaikan kredensial MySQL di `src/config/database.php` jika tidak memakai bawaan XAMPP (user `root` tanpa password).
 5. Buka http://localhost/FP-P.WEB/src/ di browser.
 
+Akun contoh dari `database/nyalatix.sql` (kata sandi keduanya `123456`):
+
+| Peran | Email |
+|---|---|
+| Admin | admin@nyalatix.test |
+| Pengunjung | pengunjung@nyalatix.test |
+
 ### Deployed
 
 **Link:** _belum tersedia_

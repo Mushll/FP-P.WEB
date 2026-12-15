@@ -64,8 +64,8 @@ CREATE TABLE IF NOT EXISTS booking_items (
 
 -- Data awal pengguna (password untuk keduanya: 123456)
 INSERT IGNORE INTO users (id, name, email, password, role) VALUES
-(1, 'Admin NyalaTIX', 'admin@nyalatix.test', '$2y$10$92IXUNpkjO0rOQ5byMi.Ye4oKoEa3Ro9llC/.og/at2.uheWG/igi', 'admin'),
-(2, 'Pengunjung NyalaTIX', 'pengunjung@nyalatix.test', '$2y$10$92IXUNpkjO0rOQ5byMi.Ye4oKoEa3Ro9llC/.og/at2.uheWG/igi', 'pengunjung');
+(1, 'Admin NyalaTIX', 'admin@nyalatix.test', '$2y$10$3omNmB8dhcynGQJHRJhOyOsaEltbcYXl8r5gf6VIfHAu9rT1Q2Ini', 'admin'),
+(2, 'Pengunjung NyalaTIX', 'pengunjung@nyalatix.test', '$2y$10$3omNmB8dhcynGQJHRJhOyOsaEltbcYXl8r5gf6VIfHAu9rT1Q2Ini', 'pengunjung');
 
 -- Data awal festival
 INSERT IGNORE INTO events (id, name, description, event_date, start_time, end_time, location, poster) VALUES
