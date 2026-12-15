@@ -1,14 +1,14 @@
 
 # FP-P.WEB B 2026
 
-# Kelompok BismillahARAH
+# Kelompok 15
 
 ## Topik
 Event Ticketing
 
 ## Deskripsi Proyek
 
-FIREWORKS adalah aplikasi berbasis web yang dirancang untuk mengelola informasi dan pemesanan tiket pada sebuah acara festival kembang api. Aplikasi ini menyediakan informasi mengenai festival, seperti deskripsi acara, jadwal, lokasi, serta pilihan kategori tiket. Pengunjung dapat melihat informasi acara, memilih jenis dan jumlah tiket, melakukan pemesanan, serta memantau status pemesanan melalui akun masing-masing.
+NyalaTIX adalah aplikasi berbasis web yang dirancang untuk mengelola informasi dan pemesanan tiket pada sebuah acara festival kembang api. Aplikasi ini menyediakan informasi mengenai festival, seperti deskripsi acara, jadwal, lokasi, serta pilihan kategori tiket. Pengunjung dapat melihat informasi acara, memilih jenis dan jumlah tiket, melakukan pemesanan, serta memantau status pemesanan melalui akun masing-masing.
 
 Aplikasi ini memiliki dua jenis pengguna, yaitu admin dan pengunjung. Admin bertugas mengelola informasi acara, kategori dan harga tiket, ketersediaan stok, serta data pemesanan. Sementara itu, pengunjung dapat melihat detail acara, melakukan pemesanan tiket, dan melihat riwayat pemesanan.
 
@@ -39,7 +39,7 @@ Aplikasi ini memiliki dua jenis pengguna, yaitu admin dan pengunjung. Admin bert
 
 ## 4. Nama Tim dan Anggot
 
-**Nama Tim:** 
+**Nama Tim:**  Kelompoklimabelas
 
 | No. | NRP | Nama Anggota |
 |:---:|---|---|
