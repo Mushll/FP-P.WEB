@@ -37,7 +37,7 @@ Aplikasi ini memiliki dua jenis pengguna:
 | No. | Nama | NRP | Tugas |
 |:---:|---|---|---|
 | 1 | Mushallina Dzikri Rozana | 5025251218 | **Frontend & Backend** (halaman dan interaksi JavaScript, koneksi database, autentikasi, serta logika pemesanan dan stok) |
-| 2 | Sayyidah F.A | 50252521223 | **Database* (skema tabel & relasi, data awal, fungsi query & transaksi stok) |
+| 2 | Sayyidah F.A | 50252521223 | **Database** (skema tabel & relasi, data awal, fungsi query & transaksi stok) |
 | 3 | Khalisya Zahra P.R | 5025251045 | **Dokumen & Testing** (deskripsi proyek, PRD, ERD, wireframe UI, dan pengujian aplikasi) |
 
 ## Teknologi
@@ -200,7 +200,6 @@ C:\xampp\php\php.exe tests\backend-test.php --http=http://localhost:8000
 
 - **Perintah pertama** menguji fungsi query dan aturan stok di basis data sementara `nyalatix_test`, yang dihapus lagi setelah tes selesai. Database `nyalatix` tidak disentuh.
 - **Perintah kedua** juga menguji alur lewat web: daftar, masuk, pembatasan akses, pemesanan, pencarian, keluar, dan perubahan status oleh admin. Akun dan pesanan uji dihapus lagi di akhir.
-- Jika MySQL memakai password, tambahkan `--user=root --pass=passwordnya`.
 
 ### Deployed
 
@@ -227,4 +226,4 @@ C:\xampp\php\php.exe tests\backend-test.php --http=http://localhost:8000
 - [x] Screenshot proses CRUD, termasuk tambah, edit, dan hapus data.
 - [x] Screenshot hasil pengujian aplikasi.
 - [x] `README.md` yang memuat petunjuk instalasi dan penggunaan.
-- [x] Video demonstrasi aplikasi berdurasi 3–5 menit.
+- [ ] Video demonstrasi aplikasi berdurasi 3–5 menit.
